@@ -19,21 +19,6 @@
   --sans: "Manrope", "Noto Sans SC", "Segoe UI", sans-serif;
 }
 
-:root[data-theme="comfort"] {
-  color-scheme: light;
-  --paper: #f5f1e8;
-  --ink: #25231f;
-  --muted: #6c665e;
-  --line: rgba(37, 35, 31, 0.16);
-  --surface: rgba(255, 253, 248, 0.58);
-  --header-bg: rgba(245, 241, 232, 0.9);
-  --portrait-bg: #e2dbcf;
-  --profile-link: #694b60;
-  --profile-link-hover: #4c3048;
-  --shadow: 0 20px 55px rgba(54, 43, 34, 0.12);
-  --banner-overlay: linear-gradient(rgba(28, 25, 22, 0.44), rgba(28, 25, 22, 0.52));
-}
-
 :root[data-theme="dark"] {
   color-scheme: dark;
   --paper: #1d1a1e;
@@ -706,12 +691,16 @@ html[lang="en"] .home .intro {
   position: relative;
 }
 
-.cv-frame-layout > .cv-open {
+.cv-actions {
   position: absolute;
   top: 0;
   left: calc(100% + 1.15rem);
-  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .75rem;
   white-space: nowrap;
+  font-size: .95rem;
 }
 
 .cv-heading h1 {
@@ -748,30 +737,52 @@ html[lang="en"] .home .intro {
     padding-top: 4rem;
   }
 
-  .cv-frame-layout > .cv-open {
+  .cv-actions {
+    flex-direction: row;
     top: -3rem;
     right: 0;
     left: auto;
   }
 }
 
-.cv-frame-shell {
-  width: 100%;
-  height: calc(100svh - 180px);
-  min-height: 720px;
-  overflow: hidden;
+.cv-sheet {
+  position: relative;
+  overflow: clip;
   border: 1px solid var(--line);
-  border-radius: 0.8rem;
   background: #fff;
 }
 
-.cv-frame {
+.cv-sheet + .cv-sheet { margin-top: 1rem; }
+.cv-text {
+  --total-scale-factor: 1;
+  --min-font-size: 1;
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform-origin: top left;
+  line-height: 1;
+  text-size-adjust: none;
+}
+.cv-text :is(span, br) {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  transform-origin: top left;
+  cursor: text;
+  font-size: calc(var(--font-height, 0px) * var(--min-font-size));
+  transform: rotate(var(--rotate, 0deg)) scaleX(var(--scale-x, 1)) scale(calc(1 / var(--min-font-size)));
+}
+.cv-text ::selection { background: rgb(113 103 218 / 25%); }
+.cv-sheet canvas {
   display: block;
   width: 100%;
-  height: 100%;
-  margin-left: 0;
-  border: 0;
-  background: #fff;
+  height: auto;
+}
+.cv-sheet a {
+  position: absolute;
+}
+.cv-sheet a:hover,
+.cv-sheet a:focus-visible {
+  background: rgb(78 38 131 / 12%);
 }
 
 .trail-journal {
@@ -1414,19 +1425,15 @@ html[lang="en"] .home .intro {
     flex-direction: column;
   }
 
-  .cv-frame-layout > .cv-open {
+  .cv-actions {
     position: static;
     align-self: flex-end;
+    flex-direction: row;
     margin-bottom: 0.75rem;
   }
 
   .cv-heading {
     align-items: center;
-  }
-
-  .cv-frame-shell {
-    height: calc(100svh - 160px);
-    min-height: 620px;
   }
 
   .trail-journal {

@@ -134,14 +134,30 @@
   top: 100%;
 }
 
+.trail-journal .trail-index a[href*="luk-chau-stone-bushland"] > span {
+  container-type: inline-size;
+}
+
 .trail-journal .trail-index a[href*="luk-chau-stone-bushland"] strong {
-  white-space: nowrap;
+  white-space: normal;
+}
+
+@media (min-width: 1001px) {
+  .trail-journal .trail-index a[href*="luk-chau-stone-bushland"] strong {
+    font-size: clamp(.84rem, 9cqi, 1.04rem);
+    line-height: 1.1;
+  }
 }
 
 .trail-journal .life-intro,
 .trail-journal .life-lede {
   max-width: 720px;
   margin-inline: auto;
+}
+
+.trail-journal .route-note,
+.trail-journal .life-lede {
+  font-weight: 400;
 }
 
 .trail-journal .life-lede {
@@ -265,10 +281,6 @@
     gap: 0.2rem;
     min-height: 0;
     align-content: center;
-  }
-
-  .trail-journal .trail-index a[href*="luk-chau-stone-bushland"] strong {
-    white-space: normal;
   }
 
 }

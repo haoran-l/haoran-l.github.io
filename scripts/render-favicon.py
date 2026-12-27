@@ -16,15 +16,10 @@ def render(size):
     draw = ImageDraw.Draw(image)
     for shape in ET.parse(SVG).getroot():
         tag = shape.tag.rsplit("}", 1)[-1]
-        fill = shape.attrib["fill"]
-        if tag == "circle":
-            x, y, radius = (float(shape.attrib[key]) for key in ("cx", "cy", "r"))
-            draw.ellipse(
-                ((x - radius) * scale, (y - radius) * scale,
-                 (x + radius) * scale, (y + radius) * scale),
-                fill=fill,
-            )
-        elif tag == "polygon":
+        if tag == "style":
+            continue  # Raster fallbacks use the light-theme palette.
+        if tag == "polygon":
+            fill = shape.attrib["fill"]
             points = [tuple(float(n) * scale for n in pair.split(","))
                       for pair in shape.attrib["points"].split()]
             draw.polygon(points, fill=fill)

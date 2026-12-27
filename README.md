@@ -6,8 +6,16 @@ A portable, dependency-free academic website designed for GitHub Pages.
 
 - `index.html` — concise main home page
 - `cv.html` — dedicated CV viewer
-- `zh/index.html` — concise Chinese home page
+- `research.html` — research and working papers
+- `zh/index.html` — redirect for legacy Chinese homepage links
 - `assets/` — shared styles, scripts, and imagery
+
+## Updating the CV
+
+Replace `assets/docs/Haoran_Liu_CV.pdf` in place. The page renders all pages
+directly from this file; Open PDF and Download use the same source. Preview
+over HTTP, not file://. Mozilla PDF.js 6.5.438 is bundled in `assets/js/pdfjs/`
+(Apache-2.0, legacy minified modules renamed from .mjs to .js).
 
 ## Local preview
 

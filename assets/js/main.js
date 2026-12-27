@@ -8,18 +8,17 @@ document.querySelectorAll("[data-profile-image]").forEach((image) => {
 
 const root = document.documentElement;
 const themeToggle = document.querySelector(".theme-toggle");
-const themeOptions = ["default", "comfort", "dark"];
+const themeOptions = ["default", "dark"];
 const activeTheme = () => themeOptions.includes(root.dataset.theme) ? root.dataset.theme : "default";
 
 const themeIcons = {
   default: '<svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16Z" fill="currentColor" stroke="none" opacity=".45"/></svg>',
-  comfort: '<svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
   dark: '<svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.2 8.2 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>',
 };
 
 const themeLabels = document.documentElement.lang.startsWith("zh")
-  ? { default: "默认灰色", comfort: "护眼暖黄色", dark: "深色" }
-  : { default: "Default grey", comfort: "Eye-comfort warm", dark: "Dark" };
+  ? { default: "默认冷色", dark: "深色" }
+  : { default: "Cool light", dark: "Dark" };
 
 let themeSwitch = null;
 
@@ -34,7 +33,7 @@ const setTheme = (theme) => {
 
   const metaThemeColor = document.querySelector('meta[name="theme-color"]');
   if (metaThemeColor) {
-    metaThemeColor.content = selectedTheme === "dark" ? "#1d1a1e" : selectedTheme === "comfort" ? "#f5f1e8" : "#f2f2f0";
+    metaThemeColor.content = getComputedStyle(root).getPropertyValue("--paper").trim() || metaThemeColor.content;
   }
 };
 
@@ -144,7 +143,12 @@ if (footerShell) {
     }
   };
 
-  collectPageview();
+  // Local previews should never increment the public visit count.
+  if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) || location.protocol === "file:") {
+    loadCurrentPageviews(siteAnalyticsUrl);
+  } else {
+    collectPageview();
+  }
 }
 
 let activePronunciationAudio = null;
