@@ -1,4 +1,64 @@
-@import url("https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500&display=swap");
+/* Same typefaces as before, served locally. See assets/fonts for licenses. */
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3.woff2?v=19143dca0759") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../fonts/source-serif-4.woff2?v=382475f38242") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../fonts/source-serif-4-italic.woff2?v=df3dca6c4e58") format("woff2");
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Crimson Pro";
+  src: url("../fonts/crimson-pro.woff2?v=20ce4189b9e4") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Crimson Pro";
+  src: url("../fonts/crimson-pro-ext.woff2?v=ac89a08a6e02") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+}
+@font-face {
+  font-family: "Academic icons";
+  src: url("../fonts/academic-icons.woff2?v=023797d797e6") format("woff2");
+  font-display: block;
+}
+@font-face {
+  font-family: "Contact icons";
+  src: url("../fonts/contact-icons.woff2?v=3399ed427d49") format("woff2");
+  font-display: block;
+}
+@font-face {
+  font-family: "Network icon";
+  src: url("../fonts/network-icon.woff2?v=339609a9a706") format("woff2");
+  font-display: block;
+}
+.ai, .fa-solid, .fa-brands {
+  display: inline-block;
+  font: normal 1em/1 "Academic icons";
+  -webkit-font-smoothing: antialiased;
+}
+.fa-solid { font-family: "Contact icons"; }
+.fa-brands { font-family: "Network icon"; }
+.ai-google-scholar::before { content: "\e9d4"; }
+.ai-orcid::before { content: "\e9d9"; }
+.ai-ssrn::before { content: "\e916"; }
+.fa-envelope::before { content: "\f0e0"; }
+.fa-volume-high::before { content: "\f028"; }
+.fa-linkedin-in::before { content: "\f0e1"; }
 
 :root {
   color-scheme: light;
@@ -232,7 +292,7 @@ img {
   overflow: hidden;
   border: 0;
   border-radius: 0;
-  background-image: var(--banner-overlay), url("../img/cuhk-campus-banner.jpg");
+  background-image: var(--banner-overlay), url("../img/cuhk-campus-banner.jpg?v=b1340518efd8");
   background-position: center, center 48%;
   background-size: cover;
   box-shadow: none;
@@ -829,6 +889,11 @@ html[lang="en"] .home .intro {
 .trail-card:hover,
 .trail-card:focus-visible {
   color: #fff;
+}
+
+.trail-card picture {
+  display: block;
+  height: 100%;
 }
 
 .trail-card img {

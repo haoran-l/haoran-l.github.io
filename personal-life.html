@@ -7,24 +7,23 @@
     <meta name="theme-color" content="#faf9fc">
     <title>Personal Life | Haoran Liu</title>
     <link rel="canonical" href="https://haoran-l.github.io/personal-life.html">
-    <link rel="icon" type="image/png" sizes="96x96" href="assets/img/favicon-96.png?v=hl-duo">
+    <link rel="icon" type="image/png" sizes="96x96" href="assets/img/favicon-96.png?v=b39bc0285e41">
     <link rel="icon" type="image/svg+xml" sizes="any" href="assets/img/favicon.svg?v=hl-duo">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,500&amp;display=swap" rel="stylesheet">
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/source-sans-3.woff2?v=19143dca0759" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/source-serif-4.woff2?v=382475f38242" crossorigin>
     <script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
-    <link rel="stylesheet" href="assets/css/styles.css?v=d3f9de1c13cf">
-    <link rel="stylesheet" href="assets/css/academic.css?v=eafe3fbc1576">
+    <link rel="stylesheet" href="assets/css/styles.css?v=b2da6f1cecfb">
+    <link rel="stylesheet" href="assets/css/academic.css?v=b109f69f8555">
     <link rel="stylesheet" href="assets/css/hiking-layout.css?v=c9501823945e">
     <script defer src="assets/js/main.js?v=76e595688892"></script>
-    <script defer src="assets/js/hikes.js?v=a2eb8600ae71"></script>
+    <script defer src="assets/js/hikes.js?v=d0d145ef71fe"></script>
   </head>
   <body class="academic-page journal-page">
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
       <nav class="nav-shell" aria-label="Primary navigation">
-        <a class="brand" href="index.html"><img class="brand-marks" src="assets/img/cuhk-brand-marks.png" alt=""><span>Haoran Liu</span></a>
+        <a class="brand" href="index.html"><img class="brand-marks" src="assets/img/preview/marks.webp?v=50f764f129c1" width="378" height="140" alt=""><span>Haoran Liu</span></a>
         <div class="nav-actions">
           <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
@@ -38,6 +37,10 @@
     </header>
 
     <div class="academic-banner journal-hero">
+      <picture class="banner-photo" aria-hidden="true">
+        <source media="(min-width: 80rem)" srcset="assets/img/preview/journal.jpg?v=7b966005b807">
+        <img src="assets/img/preview/journal-small.jpg?v=1a40fb10e7e0" fetchpriority="high" alt="">
+      </picture>
       <h1 class="journal-banner-title">Personal Life</h1>
       <p class="journal-banner-subtitle">On the trail</p>
     </div>
@@ -69,22 +72,34 @@
 
         <section class="trail-feature-grid" aria-label="Selected hiking routes">
           <a class="trail-card" href="hikes/victoria-peak.html">
-            <img src="assets/img/hikes/victoria-peak.jpg" alt="Hong Kong's skyline viewed from Victoria Peak">
+            <picture>
+              <source type="image/webp" srcset="assets/img/preview/victoria-peak-600.webp?v=8b1cdcfbccd4 600w, assets/img/preview/victoria-peak-840.webp?v=6d5cbc77fa92 840w, assets/img/preview/victoria-peak-1200.webp?v=929ff235b901 1200w" sizes="(max-width: 620px) calc(100vw - 2rem), 390px">
+              <img src="assets/img/hikes/victoria-peak.jpg?v=c8f9c8f5eb85" decoding="async" alt="Hong Kong's skyline viewed from Victoria Peak">
+            </picture>
             <span class="trail-card-shade"></span>
             <span class="trail-card-copy"><small lang="zh-Hant">太平山頂</small><strong>Victoria Peak</strong></span>
           </a>
           <a class="trail-card" href="hikes/lamma-island.html">
-            <img src="assets/img/hikes/lamma-island.jpg" alt="A quiet beach backed by green hills on Lamma Island">
+            <picture>
+              <source type="image/webp" srcset="assets/img/preview/lamma-island-600.webp?v=85e5f5fc90ae 600w, assets/img/preview/lamma-island-840.webp?v=9b3e79750d03 840w, assets/img/preview/lamma-island-1200.webp?v=c7abad1bd3c4 1200w" sizes="(max-width: 620px) calc(100vw - 2rem), 390px">
+              <img src="assets/img/hikes/lamma-island.jpg?v=76bede73cabf" decoding="async" alt="A quiet beach backed by green hills on Lamma Island">
+            </picture>
             <span class="trail-card-shade"></span>
             <span class="trail-card-copy"><small lang="zh-Hant">南丫島</small><strong>Lamma Island</strong></span>
           </a>
           <a class="trail-card" href="hikes/ma-on-shan.html">
-            <img src="assets/img/hikes/ma-on-shan.jpg" alt="Mountain ridges and coastline seen from Ma On Shan">
+            <picture>
+              <source type="image/webp" srcset="assets/img/preview/ma-on-shan-600.webp?v=102ebc4476bc 600w, assets/img/preview/ma-on-shan-840.webp?v=4f139a54bfab 840w, assets/img/preview/ma-on-shan-1200.webp?v=09e79c6a0915 1200w" sizes="(max-width: 620px) calc(100vw - 2rem), 390px">
+              <img src="assets/img/hikes/ma-on-shan.jpg?v=e9f6167a8cde" decoding="async" alt="Mountain ridges and coastline seen from Ma On Shan">
+            </picture>
             <span class="trail-card-shade"></span>
             <span class="trail-card-copy"><small lang="zh-Hant">馬鞍山</small><strong>Ma On Shan</strong></span>
           </a>
           <a class="trail-card" href="hikes/kai-kung-leng.html">
-            <img src="assets/img/hikes/kai-kung-leng-11.jpg" alt="Open ridgelines and mountain scenery at Kai Kung Leng">
+            <picture>
+              <source type="image/webp" srcset="assets/img/preview/kai-kung-leng-11-600.webp?v=bff3482d89a2 600w, assets/img/preview/kai-kung-leng-11-840.webp?v=765e89cbeb7d 840w, assets/img/preview/kai-kung-leng-11-1200.webp?v=fa884b834f43 1200w" sizes="(max-width: 620px) calc(100vw - 2rem), 390px">
+              <img src="assets/img/hikes/kai-kung-leng-11.jpg?v=f64513a1d21e" decoding="async" alt="Open ridgelines and mountain scenery at Kai Kung Leng">
+            </picture>
             <span class="trail-card-shade"></span>
             <span class="trail-card-copy"><small lang="zh-Hant">雞公嶺</small><strong>Kai Kung Leng</strong></span>
           </a>

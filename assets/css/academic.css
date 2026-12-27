@@ -86,29 +86,40 @@
   text-align: center;
   min-height: 14.1875rem;
   padding: 1rem;
-  background: #333 var(--photo) center var(--focal-y) / cover no-repeat;
+  background: #333;
+  overflow: hidden;
   color: white;
   text-shadow: 0 1px 6px rgb(0 0 0 / 55%);
   isolation: isolate;
   position: relative;
 }
+.banner-photo,
 .academic-banner::before {
-  content: "";
   position: absolute;
   inset: 0;
+  z-index: -2;
+}
+.banner-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center var(--focal-y);
+}
+.academic-banner::before {
+  content: "";
   z-index: -1;
   background: linear-gradient(90deg, rgb(0 0 0 / 22%), rgb(0 0 0 / 51%) 50%, rgb(0 0 0 / 22%));
 }
 .campus-hero {
-  --photo: url("../img/cuhk-million-mile.jpg");
-  /* Keep the library crest in frame while leaving some avenue in view. */
-  --focal-y: max(70%, calc(47% - 5rem));
+  /* Narrow crop: compensate for the 280px taken off the top. */
+  --focal-y: max(70%, calc(47% - 5rem + 4.792vw));
 }
-.research-hero { --photo: url("../img/cuhk-lake.jpg"); --focal-y: 54%; }
-.cv-hero { --photo: url("../img/cuhk-campus-banner.jpg"); --focal-y: 48%; }
-.journal-hero {
-  --photo: url("../img/hikes/pat-sin-leng-07.jpg");
-  --focal-y: 45%;
+.research-hero { --focal-y: 54%; }
+.cv-hero { --focal-y: 48%; }
+.journal-hero { --focal-y: 45%; }
+@media (min-width: 80rem) {
+  /* Wide crop offset: (384 - 616 * .47) / 1920 of its rendered width. */
+  .campus-hero { --focal-y: calc(47% - 5rem + 4.921vw); }
 }
 .academic-banner h1 {
   margin: 0;
@@ -191,14 +202,18 @@
   .journal-hero .is-long { font-size: min(6.8vw, 1.875rem); }
 }
 @media (max-width: 760px) {
-  .cv-hero { background-position: 48% 50%; }
+  .cv-hero img { object-position: 48% 50%; }
 }
 @media (max-width: 42rem) {
   .nav-shell, .page-shell, .footer-shell, .footer-pronunciation { width: calc(100% - 2.25rem); }
   .nav-links a { font-size: clamp(.9rem, 4vw, 1.0625rem); }
   .academic-page { font-size: 1.0625rem; }
   /* Keep the corner of the 60th anniversary artwork outside narrow banners. */
-  .academic-banner:not(.cv-hero) { background-size: max(100%, 32rem) auto; }
+  .academic-banner:not(.cv-hero) .banner-photo {
+    width: max(100%, 32rem);
+    left: 50%;
+    transform: translateX(-50%);
+  }
   .home, .papers { padding: 1.75rem 0 2.4rem; }
   .home { grid-template-columns: 1fr; gap: 1.5rem; }
   .portrait-wrap { width: min(56vw, 15rem); justify-self: center; }
