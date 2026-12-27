@@ -23,15 +23,35 @@ function addLinks(sheet, annotations, viewport) {
   }
 }
 
+async function fetchCV() {
+  const response = await fetch(document.querySelector(".cv-open:not([download])").href, {
+    cache: "no-store", priority: "high",
+  });
+  if (!response.ok) throw new Error("CV request failed: " + response.status);
+  return response.arrayBuffer();
+}
+
+// Start the worker alongside the reader. If the browser blocks it, let PDF.js
+// use its built-in fallback instead of passing it a dead port.
+function startWorker(url) {
+  return new Promise(resolve => {
+    const port = new Worker(url, { type: "module" });
+    port.addEventListener("message", () => resolve(port), { once: true });
+    port.addEventListener("error", () => {
+      port.terminate();
+      resolve(null);
+    }, { once: true });
+  }).catch(() => null);
+}
+
 async function displayCV() {
   status.textContent = "Loading CV…";
-  const [pdfjs, response] = await Promise.all([
-    import("./pdfjs/pdf.min.js?v=522ad2c83bc8"),
-    fetch(document.querySelector(".cv-open").href, { cache: "no-store" }),
+  const workerURL = new URL("./pdfjs/pdf.worker.min.js?v=b4c8353ded0d", import.meta.url);
+  const [pdfjs, data, port] = await Promise.all([
+    import("./pdfjs/pdf.min.js?v=522ad2c83bc8"), fetchCV(), startWorker(workerURL),
   ]);
-  pdfjs.GlobalWorkerOptions.workerSrc = new URL("./pdfjs/pdf.worker.min.js?v=b4c8353ded0d", import.meta.url).href;
-  if (!response.ok) throw new Error("CV request failed: " + response.status);
-  const pdf = await pdfjs.getDocument({ data: await response.arrayBuffer() }).promise;
+  pdfjs.GlobalWorkerOptions.workerSrc = workerURL.href;
+  const pdf = await pdfjs.getDocument({ data, worker: port ? new pdfjs.PDFWorker({ port }) : undefined }).promise;
   for (let i = 1; i <= pdf.numPages; i++) {
     const page = await pdf.getPage(i);
     const sheet = document.createElement("div");
@@ -45,8 +65,14 @@ async function displayCV() {
     canvas.setAttribute("aria-hidden", "true");
     sheet.append(canvas);
     pages.append(sheet);
-    await page.render({ canvasContext: canvas.getContext("2d"), viewport: raster }).promise;
+    // This static CV has a separate HTML link layer. Render the complete page
+    // in one pass, independent of the browser's animation frame rate.
+    const annotations = await page.getAnnotations();
+    const intent = annotations.every(item => item.subtype === "Link") ? "print" : "display";
+    await page.render({ canvasContext: canvas.getContext("2d"), viewport: raster, intent }).promise;
     status.hidden = true;
+    // Give the canvas a chance to paint before laying out selectable text.
+    await new Promise(resolve => setTimeout(resolve, 0));
     const text = document.createElement("div");
     text.className = "cv-text";
     sheet.append(text);
@@ -58,7 +84,7 @@ async function displayCV() {
     const fit = () => { text.style.transform = "scale(" + sheet.clientWidth / viewport.width + ")"; };
     fit();
     new ResizeObserver(fit).observe(sheet);
-    addLinks(sheet, await page.getAnnotations(), viewport);
+    addLinks(sheet, annotations, viewport);
   }
 }
 

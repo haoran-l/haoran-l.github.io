@@ -117,5 +117,30 @@
       </div>
     </footer>
 
+    <template id="cv-reader">
+      <link rel="prefetch" as="script" href="assets/js/pdfjs/pdf.min.js?v=522ad2c83bc8">
+      <link rel="prefetch" as="script" href="assets/js/pdfjs/pdf.worker.min.js?v=b4c8353ded0d">
+    </template>
+    <script>
+      // Only warm the versioned viewer on intent. Never load the CV page or PDF here.
+      window.addEventListener("load", () => {
+        const net = navigator.connection;
+        if (net?.saveData || /2g/.test(net?.effectiveType)) return;
+        const cv = document.querySelector('.nav-links a[href="cv.html"]');
+        const reader = document.getElementById("cv-reader");
+        let timer;
+        const cancel = () => clearTimeout(timer);
+        const warm = () => {
+          cancel();
+          if (reader.content.childElementCount) {
+            timer = setTimeout(() => document.head.append(reader.content), 150);
+          }
+        };
+        cv.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") warm(); });
+        cv.addEventListener("pointerleave", cancel);
+        cv.addEventListener("focus", () => { if (cv.matches(":focus-visible")) warm(); });
+        cv.addEventListener("blur", cancel);
+      }, { once: true });
+    </script>
   </body>
 </html>
