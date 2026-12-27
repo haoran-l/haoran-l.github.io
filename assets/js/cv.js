@@ -25,9 +25,9 @@ function addLinks(sheet, annotations, viewport) {
 
 async function displayCV() {
   status.textContent = "Loading CV…";
-  const pdfjs = await import("./pdfjs/pdf.min.js");
-  pdfjs.GlobalWorkerOptions.workerSrc = new URL("./pdfjs/pdf.worker.min.js", import.meta.url).href;
-  const response = await fetch(document.querySelector(".cv-open").href, { cache: "no-cache" });
+  const pdfjs = await import("./pdfjs/pdf.min.js?v=522ad2c83bc8");
+  pdfjs.GlobalWorkerOptions.workerSrc = new URL("./pdfjs/pdf.worker.min.js?v=b4c8353ded0d", import.meta.url).href;
+  const response = await fetch(document.querySelector(".cv-open").href, { cache: "no-store" });
   if (!response.ok) throw new Error("CV request failed: " + response.status);
   const pdf = await pdfjs.getDocument({ data: await response.arrayBuffer() }).promise;
   for (let i = 1; i <= pdf.numPages; i++) {

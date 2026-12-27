@@ -1,0 +1,116 @@
+.cv-page {
+  width: min(1180px, calc(100% - 3rem));
+  min-height: calc(100svh - 130px);
+  margin: 0 auto;
+  padding: 1.4rem 0 2rem;
+}
+
+.cv-frame-layout {
+  position: relative;
+}
+
+.cv-actions {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 1.15rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .75rem;
+  white-space: nowrap;
+  font-size: .95rem;
+}
+
+.cv-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--plum);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.cv-open:hover {
+  color: #fff;
+  background: var(--plum-dark);
+}
+
+@media (max-width: 1500px) and (min-width: 761px) {
+  .cv-page {
+    padding-top: 4rem;
+  }
+
+  .cv-actions {
+    flex-direction: row;
+    top: -3rem;
+    right: 0;
+    left: auto;
+  }
+}
+
+.cv-sheet {
+  position: relative;
+  overflow: clip;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.cv-sheet + .cv-sheet { margin-top: 1rem; }
+.cv-text {
+  display: block;
+  --total-scale-factor: 1;
+  --min-font-size: 1;
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform-origin: top left;
+  line-height: 1;
+  text-size-adjust: none;
+}
+.cv-text :is(span, br) {
+  position: absolute;
+  color: transparent;
+  white-space: pre;
+  transform-origin: top left;
+  cursor: text;
+  font-size: calc(var(--font-height, 0px) * var(--min-font-size));
+  transform: rotate(var(--rotate, 0deg)) scaleX(var(--scale-x, 1)) scale(calc(1 / var(--min-font-size)));
+}
+.cv-text ::selection { background: rgb(113 103 218 / 25%); }
+.cv-sheet canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.cv-sheet a {
+  display: block;
+  position: absolute;
+}
+.cv-sheet a:hover,
+.cv-sheet a:focus-visible {
+  background: rgb(78 38 131 / 12%);
+}
+
+@media (max-width: 760px) {
+  .cv-page {
+    width: min(100% - 1rem, 1180px);
+    padding-top: 1rem;
+  }
+
+  .cv-frame-layout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .cv-actions {
+    position: static;
+    align-self: flex-end;
+    flex-direction: row;
+    margin-bottom: 0.75rem;
+  }
+}

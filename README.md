@@ -24,3 +24,8 @@ Serve the repository root with any static HTTP server. No build step is required
 ## Publishing
 
 The site uses relative URLs and is published through GitHub Pages from the repository's `main` branch.
+
+Before committing CSS or JavaScript changes, run `node scripts/version-assets.mjs`,
+then `node scripts/version-assets.mjs --check`. Commit the updated references
+with the changed files. Versions are based on file contents, including the
+CV-only stylesheet and PDF.js modules. Replacing the PDF alone needs no build.
